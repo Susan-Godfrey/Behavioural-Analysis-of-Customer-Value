@@ -23,35 +23,41 @@ Data cleaning was performed using SQL, where the following steps were executed:
   - Removing duplicates and irrelevant entries.
   - Handling missing values using appropriate imputation techniques.
   - Standardising formats for some columns and other key variables.
-- **Creation of Views:** Cleaned data was organised into views for easy access and analysis in Power BI.  
-```sql
---Extract necessary data from some tables to create the SalesPerson view
-CREATE VIEW vw_SalesPerson AS
-SELECT 
-    sp.BusinessEntityID  AS SalesPersonID,
-	sp.TerritoryID,
-    --p.FirstName,
-    --p.LastName,
-	p.FirstName + ' ' + p.LastName AS SalesPersonName,
-    st.Name AS Territory,
-	sp.SalesQuota,
-    sp.SalesYTD,
-	sp.SalesLastYear,
-    sp.Bonus,
-    sp.CommissionPct,
-	e.HireDate
-FROM Sales.SalesPerson AS sp
-JOIN HumanResources.Employee AS e 
-	ON sp.BusinessEntityID = e.BusinessEntityID
-JOIN Person.Person AS p 
-	ON p.BusinessEntityID = e.BusinessEntityID
-JOIN Sales.SalesTerritory AS st 
-	ON sp.TerritoryID = st.TerritoryID;
-GO
-``` 
-You can view the complete SQL query [here](link to query file)
-
+- **Creation of Views:** The cleaned data was organized into views for easy access and analysis.  
 Afterwards, the exported views were loaded into Power BI for data visualization.
+```sql
+--Extract necessary data from some tables to create the Customer view
+CREATE VIEW vw_Customer AS
+SELECT
+	CustomerID,
+	TerritoryID,
+	CustomerName,
+	EmailAddress,
+	EmailPromotionStatus,
+	CustomerType,
+	PhoneNumber,
+	City,
+	StateProvince,
+	CountryRegion
+FROM(
+	SELECT 
+		c.CustomerID,
+		c.TerritoryID,
+		--p.FirstName,
+		--p.LastName,
+		--p.MiddleName,
+		--s.Name AS StoreName,
+		COALESCE(p.FirstName + ' ' + p.LastName, s.Name, 'Unknown') AS CustomerName,
+		ISNULL(e.EmailAddress, 'Unknown') AS EmailAddress,
+		p.EmailPromotion,
+		CASE
+			WHEN p.EmailPromotion = 0 THEN 'Do Not Send'
+			WHEN p.EmailPromotion = 1 THEN 'Send Occasionally'
+			WHEN p.EmailPromotion = 2 THEN 'Send Frequently'
+			ELSE 'Unknown'
+		END AS EmailPromotionStatus,
+``` 
+**Note:** You can check out the complete Customer view query [here](link to query file) and the other views [here](link to all view folder)
 
 ## Data Overview 
 The analysis utilizes 5 Tables extracted as views from some tables in the Adventure works database (which has over 70 tables).
