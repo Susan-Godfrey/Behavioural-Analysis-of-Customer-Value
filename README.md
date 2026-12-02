@@ -69,7 +69,7 @@ The analysis utilizes 5 Tables extracted as views from some tables in the Advent
 
 ### Data Modeling
 The views which served as tables were modeled for proper customer analysis. This is seen below:
-![Model](Data_Modeling.png)
+![Data Modeling](Visuals/Data_Modeling.png)
 
 ## Analysis
 1. **What customer segments are driving the most profit?**  
