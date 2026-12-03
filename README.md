@@ -1,4 +1,16 @@
 # Understanding Customer Value: Behavioural Analysis of Profitability, Purchasing Patterns and Retention
+### Table Of Contents
+- [Introdudction](#introduction)
+- [Problem Statement](#problem-statement)
+- [Objectives](#objectives)
+- [Tools & Methodology](#tools--methodology)
+- [Data Overview](#data-overview)
+- [Analysis](#analysis)
+- [Recommendations](#recommendations)
+- [Limitations](#limitations)
+- [Conclusion](#conclusion)
+- [Dashboard](#dashboard)
+
 ## Introduction
 Adventure Works, a prominent bicycle retailer, seeks to better understand its customer behaviour and profitability. By analyzing customer segments and purchasing patterns, the company can develop targeted marketing strategies and improve retention efforts.
 
@@ -57,10 +69,10 @@ FROM(
 			ELSE 'Unknown'
 		END AS EmailPromotionStatus,
 ``` 
-**Note:** You can check out the complete Customer view query [here](link to query file) and the other views [here](link to all view folder)
+**Note:** You can check out the complete **Customer** view query [here](./All%20Views/view_Customer.sql) and the other views [here](./All%20Views/)
 
 ## Data Overview 
-The analysis utilizes 5 Tables extracted as views from some tables in the Adventure works database (which has over 70 tables).
+The analysis utilizes 5 Tables extracted as views from some tables in the Adventure works database.  
 - **Order Detail:** Contains detailed transaction data.
 - **Sales Territory:** Includes geographic data on sales territories.
 - **Sales Person:** Provides information on sales representatives.
@@ -133,13 +145,13 @@ This analysis highlights the importance of customer retention, particularly amon
 ## Dashboard
 A three page dashboard that helps management understand customers value and purchasing pattern.  
 
-**Customer Insights Page:**  
+**Customer Insight Page:**  
 ![Customer Insight Page](Visuals/Customer_Insight_Page.png) 
 
 A drillthrough page that provides in dept look into each RFM segments and individual customers.  
 ![Drillthrough Page--Customer Details](Visuals/Drillthrough_Page--Customer_Details.png) 
 
-**Product Insights Page:**  
+**Product Insight Page:**  
 ![Product Insight Page](Visuals/Product_Insight_Page.png)  
 
 **Customer Churn & Retention Page:**  
