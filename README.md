@@ -19,7 +19,7 @@ Adventure Works, a prominent bicycle retailer, seeks to better understand its cu
 The dataset was extracted from [Microsoft Learn](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure?view=sql-server-ver17&tabs=ssms) as a database bak file. 
 
 ## Problem Statement
-Despite generating substantial revenue, Adventure Works faces challenges in customer retention and understanding which segments contribute most to profit, what are their puchasing pattern like and which are at risk of churn in order to gain clarity on customer engagement.
+Despite generating substantial revenue, Adventure Works lacks sufficient insight into its customer base to understand which customer segments drive the most profit, how purchasing behaviours differ across segments, and which customers are at risk of churn. This limits its ability to evaluate customer value, identify retention risks, and make informed decisions to strengthen customer engagement and profitability.
 
 ## Objectives
 1. What customer segments are driving the most profit?
