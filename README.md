@@ -1,6 +1,7 @@
 # Understanding Customer Value: Behavioural Analysis of Profitability, Purchasing Patterns and Retention
 ### Table Of Contents
 - [Introdudction](#introduction)
+- [Data Source](#data-source)
 - [Problem Statement](#problem-statement)
 - [Objectives](#objectives)
 - [Tools & Methodology](#tools--methodology)
@@ -13,6 +14,9 @@
 
 ## Introduction
 Adventure Works, a prominent bicycle retailer, seeks to better understand its customer behaviour and profitability. By analyzing customer segments and purchasing patterns, the company can develop targeted marketing strategies and improve retention efforts.
+
+## Data Source
+The dataset was extracted from [Microsoft Learn](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure?view=sql-server-ver17&tabs=ssms) as a database bak file. 
 
 ## Problem Statement
 Despite generating substantial revenue, Adventure Works faces challenges in customer retention and understanding which segments contribute most to profit, what are their puchasing pattern like and which are at risk of churn in order to gain clarity on customer engagement.
